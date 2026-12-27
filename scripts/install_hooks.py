@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Install repository Git hooks without replacing an existing custom path."""
 
 import subprocess
