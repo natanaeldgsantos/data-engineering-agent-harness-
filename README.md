@@ -17,3 +17,7 @@ The initial profiles are `base`, `python`, and `aws-glue`. The default is a dry 
 ```powershell
 uv run pytest
 ```
+
+## Continuous integration
+
+GitHub Actions runs on every push to main, every pull request, and manual dispatch. The quality job covers Ubuntu and Windows with Python 3.11 and 3.13. It installs from the lockfile, checks Ruff formatting and lint, runs pytest, and builds the package. Pull requests must pass all matrix jobs before they are considered ready to merge.

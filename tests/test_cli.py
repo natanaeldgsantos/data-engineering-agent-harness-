@@ -1,10 +1,14 @@
-from pathlib import Path
 from deah.cli import bootstrap
 
 
 def test_dry_run(tmp_path):
     plan = bootstrap(tmp_path, "aws-glue")
-    assert [p for _, p in plan] == ["AGENTS.md", "harness.yaml", "pyproject.toml", "skills/pipeline-testing.md"]
+    assert [p for _, p in plan] == [
+        "AGENTS.md",
+        "harness.yaml",
+        "pyproject.toml",
+        "skills/pipeline-testing.md",
+    ]
     assert list(tmp_path.iterdir()) == []
 
 

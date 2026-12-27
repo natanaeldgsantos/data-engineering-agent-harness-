@@ -1,7 +1,8 @@
-from pathlib import Path
 import argparse
 import shutil
 import sys
+from pathlib import Path
+
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,7 +17,9 @@ def profile(name):
     files = {}
     if data.get("extends"):
         files.update(profile(data["extends"]))
-    files.update({target: ROOT / source for target, source in data.get("files", {}).items()})
+    files.update(
+        {target: ROOT / source for target, source in data.get("files", {}).items()}
+    )
     return files
 
 
@@ -41,7 +44,9 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init")
     init.add_argument("path", type=Path)
-    init.add_argument("--profile", default="base", choices=["base", "python", "aws-glue"])
+    init.add_argument(
+        "--profile", default="base", choices=["base", "python", "aws-glue"]
+    )
     init.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
