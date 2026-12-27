@@ -1,0 +1,4 @@
+name: base
+files:
+  AGENTS.md: templates/base/AGENTS.md
+  harness.yaml: templates/base/harness.yaml

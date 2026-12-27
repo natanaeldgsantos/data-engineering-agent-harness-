@@ -1,0 +1,4 @@
+name: aws-glue
+extends: python
+files:
+  skills/pipeline-testing.md: templates/aws-glue/pipeline-testing.md

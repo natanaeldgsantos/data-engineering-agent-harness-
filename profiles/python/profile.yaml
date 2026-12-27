@@ -1,0 +1,4 @@
+name: python
+extends: base
+files:
+  pyproject.toml: templates/python/pyproject.toml
