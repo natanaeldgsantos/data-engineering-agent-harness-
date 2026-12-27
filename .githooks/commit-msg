@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+uv run --locked python scripts/git_policy.py commit "$1"
